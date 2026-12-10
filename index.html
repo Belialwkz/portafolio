@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 8' shape-rendering='crispEdges'><path fill='%23a855f7' d='M2 0h1v1H2zm6 0h1v1H8zM3 1h1v1H3zm4 0h1v1H7zM2 2h7v1H2zM1 3h2v1H1zm3 0h3v1H4zm4 0h2v1H8zM0 4h11v1H0zM0 5h1v2H0zm2 0h7v1H2zm8 0h1v2h-1zM2 6h1v1H2zm6 0h1v1H8zM3 7h2v1H3zm3 0h2v1H6z'/></svg>" />
 </head>
 <body>
   <div class="violet-glow" aria-hidden="true"></div>
@@ -59,7 +60,7 @@
         </div>
         <form class="cli-form" id="cli-form" autocomplete="off">
           <label for="cli-input" class="prompt">$</label>
-          <input type="text" id="cli-input" placeholder="help / whoami / invader..." spellcheck="false" />
+          <input type="text" id="cli-input" placeholder="[/] help / whoami / invader..." spellcheck="false" />
         </form>
       </aside>
     </section>
@@ -74,7 +75,7 @@
         <article class="project">
           <div class="project-meta">
             <span data-i18n="work.tag">./projects/arboles-jc</span>
-            <span>[2026]</span>
+            <span class="live-tag"><i class="live-dot" aria-hidden="true"></i>LIVE · 2026</span>
           </div>
           <h3>Arboles JC</h3>
           <p data-i18n="work.desc">
@@ -140,15 +141,12 @@
     <span data-i18n="foot.note">Hecho con Lagrimas y cafeina</span>
   </footer>
 
-    <div id="wipe-screen" class="wipe-screen" aria-hidden="true">
-        <div id="wipe-msg" class="wipe-msg">
-            <p>system halted.</p>
-            <button type="button" id="reboot-btn">[ reboot ]</button>
-        </div>
+  <div id="wipe-screen" class="wipe-screen" aria-hidden="true">
+    <div id="wipe-msg" class="wipe-msg">
+      <p>system halted.</p>
+      <button type="button" id="reboot-btn">[ reboot ]</button>
+    </div>
   </div>
-
-  <script src="js/main.js"></script>
-</body>
 
   <script src="js/main.js"></script>
 </body>

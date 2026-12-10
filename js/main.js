@@ -93,6 +93,42 @@ let hits = 0;
 const goal = 5;
 let unlocked = false;
 
+const history = [];
+let historyIndex = -1;
+
+document.addEventListener("keydown", (e) => {
+  const tag = document.activeElement ? document.activeElement.tagName : "";
+  const typing = tag === "INPUT" || tag === "TEXTAREA";
+
+  if (e.key === "/" && !typing && cliInput) {
+    e.preventDefault();
+    cliInput.focus();
+  }
+});
+
+if (cliInput) {
+  cliInput.addEventListener("keydown", (e) => {
+    if (!history.length) return;
+
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (historyIndex === -1) historyIndex = history.length - 1;
+      else if (historyIndex > 0) historyIndex -= 1;
+      cliInput.value = history[historyIndex];
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (historyIndex === -1) return;
+      if (historyIndex < history.length - 1) {
+        historyIndex += 1;
+        cliInput.value = history[historyIndex];
+      } else {
+        historyIndex = -1;
+        cliInput.value = "";
+      }
+    }
+  });
+}
+
 function addLine(msg, system = true) {
   if (!cliOutput) return;
   const el = document.createElement("p");
@@ -102,6 +138,15 @@ function addLine(msg, system = true) {
   } else {
     el.innerHTML = `<span class="prompt">$</span> ${msg.replace(/</g, "&lt;")}`;
   }
+  cliOutput.appendChild(el);
+  cliOutput.scrollTop = cliOutput.scrollHeight;
+}
+
+function addHtmlLine(html) {
+  if (!cliOutput) return;
+  const el = document.createElement("p");
+  el.className = "cli-line";
+  el.innerHTML = html;
   cliOutput.appendChild(el);
   cliOutput.scrollTop = cliOutput.scrollHeight;
 }
@@ -144,13 +189,66 @@ if (cliForm && cliInput) {
     const raw = cliInput.value.trim();
     if (!raw) return;
 
+    history.push(raw);
+    historyIndex = -1;
+
     addLine(raw, false);
     const cmd = raw.toLowerCase();
 
     if (cmd === "help") addLine("Comandos: whoami | projects | stack | invader | clear");
     else if (cmd === "whoami") addLine("belialwkz — Web & Systems dev desde Santiago, CL.");
     else if (cmd === "projects") addLine("[01] Arboles JC -> https://arbolesjc.com");
-    else if (cmd === "stack") addLine("HTML5, CSS3, JS, Python, Firebase, Git, Arch Linux.");
+    
+else if (cmd === "stack") {
+  addHtmlLine(`
+    <span class="cli-stack-badges">
+
+      <span class="px-badge px-html">
+        <img src="https://cdn.simpleicons.org/html5/E34F26"
+             alt="" aria-hidden="true">
+        HTML5
+      </span>
+
+      <span class="px-badge px-css">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+             alt="" aria-hidden="true">
+        CSS3
+      </span>
+
+      <span class="px-badge px-js">
+        <img src="https://cdn.simpleicons.org/javascript/F7DF1E"
+             alt="" aria-hidden="true">
+        JS
+      </span>
+
+      <span class="px-badge px-py">
+        <img src="https://cdn.simpleicons.org/python/3776AB"
+             alt="" aria-hidden="true">
+        PY
+      </span>
+
+      <span class="px-badge px-fb">
+        <img src="https://cdn.simpleicons.org/firebase/DD2C00"
+             alt="" aria-hidden="true">
+        FB
+      </span>
+
+      <span class="px-badge px-git">
+        <img src="https://cdn.simpleicons.org/git/F05032"
+             alt="" aria-hidden="true">
+        GIT
+      </span>
+
+      <span class="px-badge px-arch">
+        <img src="https://cdn.simpleicons.org/archlinux/1793D1"
+             alt="" aria-hidden="true">
+        ARCH
+      </span>
+
+    </span>
+  `);
+}
+
     else if (cmd === "invader") bumpInvader(true);
     else if (cmd === "sudo rm -rf /*" || cmd === "sudo rm -rf /") nukeSystem();
     else if (cmd === "clear") resetTerminal();

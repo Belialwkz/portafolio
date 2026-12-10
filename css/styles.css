@@ -257,6 +257,73 @@ body {
   color: var(--cyan-accent);
 }
 
+.cli-stack-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.px-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  padding: 0.18rem 0.45rem;
+  border: 1px solid var(--line-bright);
+  background: var(--bg-elevated);
+  box-shadow: 2px 2px 0 rgba(168, 85, 247, 0.35);
+}
+
+.px-badge img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
+.px-html {
+  color: #E34F26;
+  border-color: rgba(227, 79, 38, 0.6);
+}
+
+.px-css {
+  color: #1572B6;
+  border-color: rgba(21, 114, 182, 0.6);
+}
+
+.px-css img {
+  width: 16px;
+  height: 16px;
+}
+
+.px-js {
+  color: #F7DF1E;
+  border-color: rgba(247, 223, 30, 0.6);
+}
+
+.px-py {
+  color: #3776AB;
+  border-color: rgba(55, 118, 171, 0.6);
+}
+
+.px-fb {
+  color: #DD2C00;
+  border-color: rgba(221, 44, 0, 0.6);
+}
+
+.px-git {
+  color: #F05032;
+  border-color: rgba(240, 80, 50, 0.6);
+}
+
+.px-arch {
+  color: #1793D1;
+  border-color: rgba(23, 147, 209, 0.6);
+}
+
 .prompt {
   color: var(--purple-neon);
   margin-right: 0.4rem;
@@ -322,6 +389,25 @@ body {
   font-size: 0.82rem;
   color: var(--purple-soft);
   margin-bottom: 0.7rem;
+}
+
+.live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--cyan-accent);
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--cyan-accent);
+  display: inline-block;
+  animation: blink-dot 1.4s steps(2) infinite;
+}
+
+@keyframes blink-dot {
+  50% { opacity: 0.25; }
 }
 
 .project h3 {
