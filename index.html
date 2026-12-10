@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="meta.title">BELIALWKZ // ~/portafolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="violet-glow" aria-hidden="true"></div>
+  <div class="plus-grid" aria-hidden="true"></div>
+  <div class="crt-scan" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="#" class="brand" id="invader-trigger" title="Click me">
+      <svg class="pixel-invader" viewBox="0 0 11 8" width="26" height="19" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="currentColor" d="M2 0h1v1H2zm6 0h1v1H8zM3 1h1v1H3zm4 0h1v1H7zM2 2h7v1H2zM1 3h2v1H1zm3 0h3v1H4zm4 0h2v1H8zM0 4h11v1H0zM0 5h1v2H0zm2 0h7v1H2zm8 0h1v2h-1zM2 6h1v1H2zm6 0h1v1H8zM3 7h2v1H3zm3 0h2v1H6z"/>
+      </svg>
+      <span>BELIALWKZ<span class="accent">.DEV</span></span>
+    </a>
+
+    <nav class="nav">
+      <a href="#work" data-i18n="nav.work">./work</a>
+      <a href="#tools" data-i18n="nav.tools">./stack</a>
+      <a href="#contact" data-i18n="nav.contact">./contact</a>
+    </nav>
+
+    <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Cambiar idioma">
+      EN
+    </button>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div class="intro-main">
+        <p class="kicker" data-i18n="hero.kicker">~/belialwkz/profile · SANTIAGO, CHILE</p>
+        <h1 data-i18n="hero.title">Código limpio, estética oscura y proyectos que funcionan.</h1>
+        <p class="lead" data-i18n="hero.lead">
+          Construyo sitios web, prototipos con bases de datos y herramientas prácticas. Me muevo entre el desarrollo frontend, experimentos en Linux y proyectos personales.
+        </p>
+        <div class="actions">
+          <a href="#work" class="btn-solid" data-i18n="hero.cta">&gt; Explorar proyecto</a>
+          <a href="https://github.com/Belialwkz" target="_blank" rel="noopener" class="btn-outline">GitHub ↗</a>
+        </div>
+      </div>
+
+      <aside class="cli-card" aria-label="Terminal interactiva">
+        <div class="cli-bar">
+          <span>belialwkz@arch:~</span>
+          <span class="cli-dots">▪ ▪ ▪</span>
+        </div>
+        <div class="cli-output" id="cli-output">
+          <p class="cli-muted" data-i18n="cli.welcome">Escribe 'help' para ver comandos disponibles.</p>
+          <p><span class="prompt">$</span> cat specs.conf</p>
+          <p class="cli-line">OS: Arch Linux | STACK: HTML/CSS/JS/Python | DB: Firebase</p>
+        </div>
+        <form class="cli-form" id="cli-form" autocomplete="off">
+          <label for="cli-input" class="prompt">$</label>
+          <input type="text" id="cli-input" placeholder="help / whoami / invader..." spellcheck="false" />
+        </form>
+      </aside>
+    </section>
+
+    <section id="work" class="block">
+      <div class="block-head">
+        <span class="num">[01] ~/work</span>
+        <h2 data-i18n="work.title">Proyecto terminado</h2>
+      </div>
+
+      <div class="grid-cards">
+        <article class="project">
+          <div class="project-meta">
+            <span data-i18n="work.tag">./projects/arboles-jc</span>
+            <span>[2026]</span>
+          </div>
+          <h3>Arboles JC</h3>
+          <p data-i18n="work.desc">
+            Landing page para una empresa de arbolado y mantenimiento de paisaje.
+          </p>
+          <div class="pills">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Firebase</span>
+          </div>
+          <div class="project-foot">
+            <a href="https://arbolesjc.com" target="_blank" rel="noopener" data-i18n="work.link">&gt; Visitar sitio ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tools" class="block">
+      <div class="block-head">
+        <span class="num">[02] ~/stack</span>
+        <h2 data-i18n="tools.title">Herramientas &amp; flujo</h2>
+      </div>
+
+      <div class="tools-matrix">
+        <div class="tool-col">
+          <span class="mini-path">./ui/frontend</span>
+          <h3 data-i18n="tools.uiTitle">Interfaz &amp; Estilo</h3>
+          <p data-i18n="tools.uiDesc">HTML5 semántico, CSS moderno (Grid, Flexbox, variables, animaciones suaves) y JavaScript vanilla.</p>
+        </div>
+        <div class="tool-col">
+          <span class="mini-path">./data/deploy</span>
+          <h3 data-i18n="tools.dataTitle">Datos &amp; Despliegue</h3>
+          <p data-i18n="tools.dataDesc">Firebase (Firestore y Auth), Git, GitHub CLI, GitHub Pages y despliegues estáticos rápidos.</p>
+        </div>
+        <div class="tool-col">
+          <span class="mini-path">./sys/env</span>
+          <h3 data-i18n="tools.envTitle">Entorno de trabajo</h3>
+          <p data-i18n="tools.envDesc">VS Code en Arch Linux, terminal rápida y control de versiones ordenado desde el primer commit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="block">
+      <div class="contact-box">
+        <div>
+          <span class="num">[03] ~/contact</span>
+          <h2 data-i18n="contact.title">¿Hacemos algo juntos?</h2>
+          <p data-i18n="contact.desc">Copia mi correo con un clic o revisa mis repositorios en GitHub.</p>
+        </div>
+        <div class="actions">
+          <button type="button" id="copy-mail" class="btn-solid" data-email="tu_correo@ejemplo.com" data-i18n="contact.mail">
+            &gt; Copiar correo
+          </button>
+          <a href="https://github.com/Belialwkz" target="_blank" rel="noopener" class="btn-outline" data-i18n="contact.gh">Ver GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>~/belialwkz · <span id="yr"></span></span>
+    <span data-i18n="foot.note">Hecho con Lagrimas y cafeina</span>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
