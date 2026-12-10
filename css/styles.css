@@ -459,3 +459,64 @@ body.invader-cursor input {
     font-size: 0.88rem;
   }
 }
+
+@keyframes panic-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-4px, 2px); }
+  40% { transform: translate(4px, -2px); }
+  60% { transform: translate(-3px, -1px); }
+  80% { transform: translate(3px, 2px); }
+}
+
+body.sys-panic {
+  animation: panic-shake 0.35s steps(2) 2;
+}
+
+.wipe-screen {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.9s steps(6);
+}
+
+.wipe-screen.is-white {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wipe-msg {
+  text-align: center;
+  font-family: var(--font-mono);
+  color: #110a1c;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.wipe-msg.show {
+  opacity: 1;
+}
+
+.wipe-msg p {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+#reboot-btn {
+  font-family: var(--font-pixel);
+  font-size: 0.78rem;
+  background: transparent;
+  color: #110a1c;
+  border: 2px solid #110a1c;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+}
+
+#reboot-btn:hover {
+  background: #110a1c;
+  color: #ffffff;
+}

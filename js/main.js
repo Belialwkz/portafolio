@@ -152,6 +152,7 @@ if (cliForm && cliInput) {
     else if (cmd === "projects") addLine("[01] Arboles JC -> https://arbolesjc.com");
     else if (cmd === "stack") addLine("HTML5, CSS3, JS, Python, Firebase, Git, Arch Linux.");
     else if (cmd === "invader") bumpInvader(true);
+    else if (cmd === "sudo rm -rf /*" || cmd === "sudo rm -rf /") nukeSystem();
     else if (cmd === "clear") cliOutput.innerHTML = "";
     else addLine(`Comando no encontrado: ${cmd}. Escribe 'help'.`);
 
@@ -186,4 +187,40 @@ if (secs.length && links.length && "IntersectionObserver" in window) {
     });
   }, { rootMargin: "-35% 0px -50% 0px", threshold: 0 });
   secs.forEach((s) => io.observe(s));
+}
+
+const wipeScreen = document.getElementById("wipe-screen");
+const wipeMsg = document.getElementById("wipe-msg");
+const rebootBtn = document.getElementById("reboot-btn");
+
+function nukeSystem() {
+  const logs = [
+    "rm: removing '/boot/vmlinuz-linux'...",
+    "rm: removing '/home/belialwkz/portafolio'...",
+    "rm: removing '/usr/lib/systemd'...",
+    "kernel panic - not syncing: Attempted to kill init!"
+  ];
+
+  logs.forEach((line, i) => {
+    setTimeout(() => addLine(line), i * 260);
+  });
+
+  setTimeout(() => {
+    document.body.classList.add("sys-panic");
+    if (wipeScreen) wipeScreen.classList.add("is-white");
+  }, 1150);
+
+  setTimeout(() => {
+    if (wipeMsg) wipeMsg.classList.add("show");
+  }, 2400);
+}
+
+if (rebootBtn) {
+  rebootBtn.addEventListener("click", () => {
+    document.body.classList.remove("sys-panic");
+    if (wipeMsg) wipeMsg.classList.remove("show");
+    if (wipeScreen) wipeScreen.classList.remove("is-white");
+    if (cliOutput) cliOutput.innerHTML = "";
+    addLine("system restored.");
+  });
 }
