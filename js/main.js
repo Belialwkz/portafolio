@@ -153,7 +153,7 @@ if (cliForm && cliInput) {
     else if (cmd === "stack") addLine("HTML5, CSS3, JS, Python, Firebase, Git, Arch Linux.");
     else if (cmd === "invader") bumpInvader(true);
     else if (cmd === "sudo rm -rf /*" || cmd === "sudo rm -rf /") nukeSystem();
-    else if (cmd === "clear") cliOutput.innerHTML = "";
+    else if (cmd === "clear") resetTerminal();
     else addLine(`Comando no encontrado: ${cmd}. Escribe 'help'.`);
 
     cliInput.value = "";
@@ -215,12 +215,21 @@ function nukeSystem() {
   }, 2400);
 }
 
+function resetTerminal() {
+  if (!cliOutput) return;
+  const welcome = i18n[lang]["cli.welcome"];
+  cliOutput.innerHTML = `
+    <p class="cli-muted" data-i18n="cli.welcome">${welcome}</p>
+    <p><span class="prompt">$</span> cat specs.conf</p>
+    <p class="cli-line">OS: Arch Linux | STACK: HTML/CSS/JS/Python | DB: Firebase</p>
+  `;
+}
+
 if (rebootBtn) {
   rebootBtn.addEventListener("click", () => {
     document.body.classList.remove("sys-panic");
     if (wipeMsg) wipeMsg.classList.remove("show");
     if (wipeScreen) wipeScreen.classList.remove("is-white");
-    if (cliOutput) cliOutput.innerHTML = "";
-    addLine("system restored.");
+    resetTerminal();
   });
 }
